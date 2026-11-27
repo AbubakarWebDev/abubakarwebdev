@@ -42,9 +42,16 @@ jobs:
           NAME: Muhammad Abubakar
           AUTO_PUSH: false
 
-      - name: Commit and push cards
+      # A long public email overlaps the contributions chart; show location instead.
+      - name: Replace email on profile card
         run: |
           mv "$RUNNER_TEMP/github" "$OUTPUT_DIR/github"
+          python3 .github/scripts/fix-profile-card.py "Lahore, Pakistan" \
+            "$OUTPUT_DIR"/github/0-profile-details.svg \
+            "$OUTPUT_DIR"/github_dark/0-profile-details.svg
+
+      - name: Commit and push cards
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A "$OUTPUT_DIR"
